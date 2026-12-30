@@ -10,6 +10,9 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v4
 
+      - name: Set up MSBuild
+        uses: microsoft/setup-msbuild@v2
+
       - name: Build .NET Framework 4.8 WPF application for x86
         shell: pwsh
         run: >-
