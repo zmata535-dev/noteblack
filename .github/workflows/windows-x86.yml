@@ -1,0 +1,29 @@
+name: Windows x86 build
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Build .NET Framework 4.8 WPF application for x86
+        shell: pwsh
+        run: >-
+          msbuild Noteblack.csproj
+          /m
+          /p:Configuration=Release
+          /p:Platform=x64
+          /p:PlatformTarget=x86
+          /p:Prefer32Bit=true
+          /p:OutputPath=bin\Release-x86\
+
+      - name: Upload executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: Noteblack-windows-x86
+          path: bin/Release-x86/Noteblack.exe
+          if-no-files-found: error
